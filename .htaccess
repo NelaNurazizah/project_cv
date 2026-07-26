@@ -1,0 +1,10 @@
+RewriteEngine On
+RewriteBase /project_cv/
+
+# Redirect /admin or /Admin to Admin directory (case-insensitive)
+RewriteRule ^admin/?$ Admin/ [L,NC]
+
+# User-friendly username routing: /username
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([A-Za-z0-9_\-]+)/?$ index.php?u=$1 [L,QSA]
